@@ -2,6 +2,7 @@ import 'package:http/http.dart' as http;
 
 import 'http/http_client.dart';
 import 'resources/agents.dart';
+import 'resources/appointments.dart';
 import 'resources/campaigns.dart';
 import 'resources/channels.dart';
 import 'resources/contacts.dart';
@@ -33,6 +34,7 @@ class OmniderClient {
     whatsappTemplates = WhatsappTemplates(_http);
     campaigns = Campaigns(_http);
     channels = Channels(_http);
+    appointments = Appointments(_http);
   }
 
   static const String defaultBaseUri = 'https://rest.omnider.com';
@@ -49,6 +51,7 @@ class OmniderClient {
   late final WhatsappTemplates whatsappTemplates;
   late final Campaigns campaigns;
   late final Channels channels;
+  late final Appointments appointments;
 
   void close() => _http.close();
 }

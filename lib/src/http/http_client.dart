@@ -35,6 +35,9 @@ class HttpClient {
   Future<Map<String, dynamic>> put(String path, [Map<String, dynamic>? body]) =>
       request('PUT', path, body: body, isPublic: false);
 
+  Future<Map<String, dynamic>> patch(String path, [Map<String, dynamic>? body]) =>
+      request('PATCH', path, body: body, isPublic: false);
+
   Future<Map<String, dynamic>> request(
     String method,
     String path, {

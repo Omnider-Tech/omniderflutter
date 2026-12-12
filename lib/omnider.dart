@@ -1,6 +1,7 @@
 export 'src/client.dart';
 export 'src/errors.dart';
 export 'src/resources/agents.dart';
+export 'src/resources/appointments.dart';
 export 'src/resources/campaigns.dart';
 export 'src/resources/channels.dart';
 export 'src/resources/contacts.dart';
