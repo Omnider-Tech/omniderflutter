@@ -1,4 +1,9 @@
 export 'src/client.dart';
 export 'src/errors.dart';
+export 'src/resources/agents.dart';
 export 'src/resources/contacts.dart';
+export 'src/resources/departments.dart';
+export 'src/resources/labels.dart';
 export 'src/resources/oauth.dart';
+export 'src/resources/templates.dart';
+export 'src/resources/whatsapp_templates.dart';

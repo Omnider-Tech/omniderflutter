@@ -66,3 +66,13 @@ final auth = bootstrap.oauth.createAuthorizationUrl({
 ```
 
 Empty API key is allowed for OAuth bootstrap. Depends on `crypto` for PKCE S256.
+
+## Catalog resources (GET)
+
+| Method | HTTP |
+|--------|------|
+| `labels.list` | `GET /labels` |
+| `departments.list` | `GET /departments` |
+| `agents.list` | `GET /agents` |
+| `templates.list` / `retrieve` | `GET /templates`, `GET /templates/:id` |
+| `whatsappTemplates.list` / `retrieve` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
