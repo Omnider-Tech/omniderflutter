@@ -8,6 +8,7 @@ import 'resources/campaigns.dart';
 import 'resources/channels.dart';
 import 'resources/contacts.dart';
 import 'resources/departments.dart';
+import 'resources/emails.dart';
 import 'resources/labels.dart';
 import 'resources/messages.dart';
 import 'resources/oauth.dart';
@@ -39,6 +40,7 @@ class OmniderClient {
     appointments = Appointments(_http);
     calls = Calls(_http);
     messages = Messages(_http);
+    emails = Emails(_http);
   }
 
   static const String defaultBaseUri = 'https://rest.omnider.com';
@@ -58,6 +60,7 @@ class OmniderClient {
   late final Appointments appointments;
   late final Calls calls;
   late final Messages messages;
+  late final Emails emails;
 
   void close() => _http.close();
 }
