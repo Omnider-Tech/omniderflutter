@@ -82,3 +82,7 @@ Empty API key is allowed for OAuth bootstrap. Depends on `crypto` for PKCE S256.
 `channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
 
 `appointments.availability` / `create` / `retrieve` / `cancel` → `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`.
+
+`calls.list` / `retrieve` / `dial` → `GET /calls`, `GET /calls/:id`, `POST /calls/dial`.
+
+`messages.status` → `GET /messages/:id/status`.
