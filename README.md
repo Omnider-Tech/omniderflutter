@@ -47,3 +47,22 @@ print(omnider.baseUri);
 | `contacts.upsert` | `PUT /contacts/update` |
 
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
+
+## OAuth (Authorization Code + PKCE)
+
+```text
+oauth.createAuthorizationUrl  → GET /oauth/authorize (URL + PKCE)
+oauth.exchangeCode            → POST /oauth/token (authorization_code)
+oauth.refresh                 → POST /oauth/token (refresh_token)
+```
+
+```dart
+final bootstrap = OmniderClient(apiKey: '');
+final auth = bootstrap.oauth.createAuthorizationUrl({
+  'client_id': 'my-app',
+  'redirect_uri': 'https://app.example.com/oauth/callback',
+  'scope': ['contacts:list'],
+});
+```
+
+Empty API key is allowed for OAuth bootstrap. Depends on `crypto` for PKCE S256.

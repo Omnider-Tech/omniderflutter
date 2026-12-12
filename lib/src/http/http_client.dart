@@ -24,19 +24,23 @@ class HttpClient {
   }
 
   Future<Map<String, dynamic>> get(String path, [Map<String, dynamic>? query]) =>
-      request('GET', path, query: query);
+      request('GET', path, query: query, isPublic: false);
 
   Future<Map<String, dynamic>> post(String path, [Map<String, dynamic>? body]) =>
-      request('POST', path, body: body);
+      request('POST', path, body: body, isPublic: false);
+
+  Future<Map<String, dynamic>> postPublic(String path, [Map<String, dynamic>? body]) =>
+      request('POST', path, body: body, isPublic: true);
 
   Future<Map<String, dynamic>> put(String path, [Map<String, dynamic>? body]) =>
-      request('PUT', path, body: body);
+      request('PUT', path, body: body, isPublic: false);
 
   Future<Map<String, dynamic>> request(
     String method,
     String path, {
     Map<String, dynamic>? query,
     Map<String, dynamic>? body,
+    bool isPublic = false,
   }) async {
     final root = baseUri.replaceAll(RegExp(r'/$'), '');
     final normalizedPath = path.startsWith('/') ? path : '/$path';
@@ -46,11 +50,11 @@ class HttpClient {
       uri = Uri.parse('$uri?$qs');
     }
 
-    final headers = <String, String>{
-      'Accept': 'application/json',
-      'Authorization': 'Bearer $apiKey',
-      'X-API-Token': apiKey,
-    };
+    final headers = <String, String>{'Accept': 'application/json'};
+    if (!isPublic && apiKey.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $apiKey';
+      headers['X-API-Token'] = apiKey;
+    }
 
     late http.Response response;
     try {
