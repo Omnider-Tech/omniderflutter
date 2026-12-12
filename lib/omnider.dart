@@ -6,6 +6,7 @@ export 'src/resources/calls.dart';
 export 'src/resources/campaigns.dart';
 export 'src/resources/channels.dart';
 export 'src/resources/contacts.dart';
+export 'src/resources/conversations.dart';
 export 'src/resources/departments.dart';
 export 'src/resources/emails.dart';
 export 'src/resources/labels.dart';
