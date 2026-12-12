@@ -1,0 +1,19 @@
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+.DS_Store
+*.iml
+
+# Local secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+credentials.json
