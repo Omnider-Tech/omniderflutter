@@ -1,6 +1,6 @@
 name: omnider
 description: Official Flutter / Dart SDK for the Omnider REST API.
-version: 0.1.0
+version: 0.1.3
 homepage: https://omnider.com
 repository: https://github.com/omnider/omnider-flutter
 
