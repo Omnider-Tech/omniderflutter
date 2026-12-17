@@ -53,7 +53,7 @@ This package talks to the public REST API (`https://rest.omnider.com`) with your
 
 ```yaml
 dependencies:
-  omnider: ^0.1.3
+  omnider: ^0.1.4
 ```
 
 ```bash
@@ -121,7 +121,7 @@ Empty API key is allowed for OAuth bootstrap. Depends on `crypto` for PKCE S256.
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
 
-`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`. `ai` / `updateAi`, `persona` / `updatePersona`, `autoLabel` / `updateAutoLabel`, `sessionReminder` / `updateSessionReminder` → `GET|PATCH /channels/:id/ai`, `/ai/persona`, `/ai/auto-label`, `/ai/session-reminder`.
 
 `appointments.availability` / `create` / `retrieve` / `cancel` → `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`.
 
